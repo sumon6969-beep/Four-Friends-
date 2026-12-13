@@ -1,107 +1,346 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SNR Circle</title>
+
+<title>FOUR FRIENDS – OUR STORIES</title>
 
 <style>
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --maroon: #760F32;
+    --dark: #4B071C;
+    --deep: #850F38;
+    --white: #FFF8FA;
+    --soft: #FFF5F8;
+    --pink: #EBC4D1;
+    --text: #54152B;
 }
 
 body {
-  margin: 0;
-  background: linear-gradient(135deg, #100d18, #211532, #101b35);
-  color: white;
-  font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
 }
 
+/* HEADER */
+
 header {
-  padding: 30px 15px;
-  text-align: center;
-  background: rgba(33, 21, 50, 0.95);
-  border-bottom: 2px solid #8b5cf6;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #4B071C,
+        #760F32,
+        #A51E50
+    );
+    color: white;
+    text-align: center;
+    padding: 65px 15px 75px;
+    border-bottom: 6px solid #EBC4D1;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    top: -120px;
+    right: -70px;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+    bottom: -120px;
+    left: -65px;
+}
+
+.logo {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #F5DDE5;
+    margin-bottom: 20px;
 }
 
 header h1 {
-  color: #c084fc;
-  letter-spacing: 3px;
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+    font-weight: 800;
 }
 
-.welcome {
-  text-align: center;
-  padding: 55px 15px;
+header p {
+    font-size: 13px;
+    color: #FFE8EF;
+    letter-spacing: 3px;
 }
 
-.welcome h2 {
-  color: #c084fc;
-  font-size: 28px;
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 48px 15px 30px;
 }
 
-.welcome p {
-  color: #ddd6fe;
-  line-height: 1.8;
+.intro h2 {
+    font-size: 27px;
+    color: var(--maroon);
+    margin-bottom: 13px;
+}
+
+.intro-line {
+    width: 65px;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #760F32,
+        #D66A91
+    );
+    border-radius: 10px;
+    margin: 0 auto 18px;
+}
+
+.intro p {
+    font-size: 14px;
+    color: #896A76;
+    line-height: 1.9;
+}
+
+/* FRIEND SECTION */
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px 18px 60px;
 }
 
 .friends {
-  padding: 25px 15px 50px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
 }
 
-.friends h2 {
-  text-align: center;
-  color: #c084fc;
-  margin-bottom: 30px;
+/* PROFILE CARD */
+
+.card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        #FFFFFF,
+        #FFF5F8
+    );
+    border: 1px solid #F0D5DF;
+    border-radius: 25px;
+    text-align: center;
+    padding: 30px 15px 28px;
+    box-shadow: 0 9px 28px rgba(91, 12, 39, 0.09);
+    transition: 0.35s ease;
 }
 
-.friend {
-  background: rgba(33, 21, 50, 0.9);
-  border: 1px solid #8b5cf6;
-  border-radius: 20px;
-  padding: 30px 20px;
-  margin: 22px auto;
-  max-width: 400px;
-  text-align: center;
-  transition: 0.3s;
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(
+        90deg,
+        #4B071C,
+        #760F32,
+        #D66A91
+    );
 }
 
-.friend:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0 22px #8b5cf6;
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px rgba(91, 12, 39, 0.16);
+    border-color: #DDA5B8;
 }
 
-.friend h3 {
-  color: #c084fc;
-  font-size: 22px;
+/* PROFILE PHOTO */
+
+.photo {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #F5E6EB;
+    border: 5px solid #760F32;
+    outline: 4px solid #F4DDE5;
+    margin: 0 auto 23px;
+    object-fit: cover;
+    display: block;
+    transition: 0.3s ease;
 }
 
-.friend p {
-  color: #ddd6fe;
+.card:hover .photo {
+    transform: scale(1.04);
+    outline-color: #E9B9CA;
 }
 
-.friend a {
-  display: inline-block;
-  background: linear-gradient(90deg, #7c3aed, #a855f7);
-  color: white;
-  padding: 12px 25px;
-  border-radius: 25px;
-  text-decoration: none;
-  margin-top: 10px;
-  transition: 0.3s;
+/* NAME */
+
+.card h3 {
+    color: #590B25;
+    font-size: 17px;
+    margin-bottom: 20px;
+    font-weight: 700;
 }
 
-.friend a:hover {
-  background: #6d28d9;
-  transform: scale(1.05);
+/* PROFILE BUTTON */
+
+.card a {
+    display: inline-block;
+    background: linear-gradient(
+        135deg,
+        #760F32,
+        #A51E50
+    );
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 13px #760F3230;
+    transition: 0.3s ease;
 }
+
+.card a:hover {
+    background: #4B071C;
+    box-shadow: 0 7px 18px #4B071C40;
+    transform: scale(1.04);
+}
+
+/* FRIENDSHIP SECTION */
+
+.friendship {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #FFF0F5,
+        #FFFFFF
+    );
+    border: 1px solid #F0D5DF;
+    border-radius: 22px;
+}
+
+.friendship h2 {
+    color: #760F32;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.friendship p {
+    color: #896A76;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
 
 footer {
-  text-align: center;
-  padding: 25px;
-  color: #c4b5d8;
-  background: #160f22;
-  border-top: 1px solid #8b5cf6;
+    background: linear-gradient(
+        135deg,
+        #4B071C,
+        #760F32
+    );
+    color: white;
+    text-align: center;
+    padding: 32px 15px;
+    font-size: 12px;
+    line-height: 2;
+    border-top: 5px solid #EBC4D1;
+}
+
+footer span {
+    color: #F5D1DE;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+
+    header {
+        padding: 55px 12px 60px;
+    }
+
+    header h1 {
+        font-size: 29px;
+        letter-spacing: 3px;
+    }
+
+    header p {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .intro {
+        padding-top: 38px;
+    }
+
+    .intro h2 {
+        font-size: 23px;
+    }
+
+    .friends {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .card {
+        padding: 25px 8px;
+        border-radius: 19px;
+    }
+
+    .photo {
+        width: 92px;
+        height: 92px;
+        border-width: 4px;
+        outline-width: 3px;
+    }
+
+    .card h3 {
+        font-size: 13px;
+        min-height: 32px;
+        margin-bottom: 14px;
+    }
+
+    .card a {
+        padding: 10px 12px;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    .friendship {
+        margin: 0 15px 40px;
+        padding: 25px 15px;
+    }
+
+    .friendship h2 {
+        font-size: 18px;
+    }
 }
 </style>
 </head>
@@ -109,41 +348,91 @@ footer {
 <body>
 
 <header>
-  <h1>SNR CIRCLE 💜</h1>
-  <p>Three Friends, One Story</p>
+    <div class="logo">WELCOME TO OUR WORLD</div>
+
+    <h1>FOUR FRIENDS</h1>
+
+    <p>OUR STORIES • OUR FRIENDSHIP</p>
 </header>
 
-<section class="welcome">
-  <h2>Welcome to Our Circle</h2>
-  <p>তিন বন্ধু, তিনটি আলাদা পরিচয়, একটি বন্ধুত্ব।</p>
-  <p>Welcome to the official SNR Circle website.</p>
+<section class="intro">
+
+    <h2>Meet Our Four Friends</h2>
+
+    <div class="intro-line"></div>
+
+    <p>
+        Four Different Personalities,<br>
+        One Beautiful Friendship.
+    </p>
+
 </section>
 
-<section class="friends">
-  <h2>✦ MEET OUR FRIENDS ✦</h2>
+<div class="container">
 
-  <div class="friend">
-    <h3>Mohammod Sumon</h3>
-    <p>প্রথম বন্ধু</p>
-    <a href="sumon.html">View Profile</a>
-  </div>
+    <div class="friends">
 
-  <div class="friend">
-    <h3>Namir Askari</h3>
-    <p>দ্বিতীয় বন্ধু</p>
-    <a href="namir.html">View Profile</a>
-  </div>
+        <div class="card">
+            <img class="photo"
+                 src="images/sumon.jpg"
+                 alt="Mohammod Sumon">
 
-  <div class="friend">
-    <h3>Robin Chowdhury</h3>
-    <p>তৃতীয় বন্ধু</p>
-    <a href="robin.html">View Profile</a>
-  </div>
+            <h3>Mohammod Sumon</h3>
+
+            <a href="sumon.html">VIEW PROFILE</a>
+        </div>
+
+        <div class="card">
+            <img class="photo"
+                 src="images/namir.jpg"
+                 alt="Namir Askari">
+
+            <h3>Namir Askari</h3>
+
+            <a href="namir.html">VIEW PROFILE</a>
+        </div>
+
+        <div class="card">
+            <img class="photo"
+                 src="images/robin.jpg"
+                 alt="Robin Chowdhury">
+
+            <h3>Robin Chowdhury</h3>
+
+            <a href="robin.html">VIEW PROFILE</a>
+        </div>
+
+        <div class="card">
+            <img class="photo"
+                 src="images/jakiya.jpg"
+                 alt="Jakiya Sultana">
+
+            <h3>Jakiya Sultana</h3>
+
+            <a href="jakiya.html">VIEW PROFILE</a>
+        </div>
+
+    </div>
+
+</div>
+
+<section class="friendship">
+
+    <h2>One Friendship, Four Stories</h2>
+
+    <p>
+        Different Dreams, Different Journeys,
+        But One Special Friendship.
+        <br>
+        Together We Create Beautiful Memories.
+    </p>
+
 </section>
 
 <footer>
-  <p>© 2026 SNR Circle</p>
-  <p>Three Friends • One Circle • Forever</p>
+    <span>FOUR FRIENDS – OUR STORIES</span><br>
+    Made With Friendship & Love<br>
+    © 2026 All Rights Reserved
 </footer>
 
 </body>
