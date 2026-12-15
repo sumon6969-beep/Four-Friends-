@@ -4,6 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Mohammod Sumon's personal profile, journey, interests and future goals at FOUR FRIENDS – OUR STORIES.">
+
+<meta name="theme-color" content="#4B071C">
+
 <title>Mohammod Sumon | FOUR FRIENDS</title>
 
 <style>
@@ -11,90 +16,207 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --maroon: #760F32;
+    --dark: #4B071C;
+    --deep: #850F38;
+    --white: #FFF8FA;
+    --pink: #EBC4D1;
+    --text: #54152B;
+    --muted: #896A76;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #fff8fa;
-    color: #4b1022;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
 }
 
+/* NAVIGATION */
+
+nav {
+    background: var(--dark);
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-home {
+    color: #FFE8EF;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HEADER */
+
 header {
-    background: linear-gradient(135deg, #4b071c, #850f38);
+    background: linear-gradient(
+        135deg,
+        #4B071C,
+        #760F32,
+        #A51E50
+    );
     color: white;
     text-align: center;
-    padding: 35px 15px;
+    padding: 55px 15px 65px;
+    border-bottom: 5px solid var(--pink);
 }
 
 header h1 {
-    font-size: 25px;
-    margin-bottom: 10px;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
 }
 
 header p {
-    font-size: 13px;
-    letter-spacing: 2px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #FFE8EF;
 }
 
+/* MAIN CONTAINER */
+
 .container {
-    max-width: 650px;
-    margin: 30px auto;
-    padding: 20px;
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 0 18px 45px;
 }
+
+/* PROFILE */
 
 .profile {
     background: white;
-    border: 1px solid #ead5dc;
-    border-radius: 22px;
-    padding: 30px 20px;
+    border: 1px solid #EAD5DC;
+    border-radius: 25px;
+    padding: 35px 25px;
     text-align: center;
-    box-shadow: 0 8px 25px #650d2815;
+    box-shadow: 0 10px 35px #650D2815;
+    animation: appear 0.8s ease;
 }
 
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PROFILE PHOTO */
+
 .photo {
-    width: 145px;
-    height: 145px;
+    width: 155px;
+    height: 155px;
     border-radius: 50%;
-    border: 5px solid #760f32;
-    background: #f5e6eb;
-    margin: 0 auto 20px;
+    border: 6px solid #760F32;
+    outline: 5px solid #F4DDE5;
+    background: #F5E6EB;
+    margin: 0 auto 25px;
     display: block;
     object-fit: cover;
 }
 
+/* NAME */
+
 .profile h2 {
-    font-size: 24px;
-    color: #650d28;
-    margin-bottom: 8px;
+    font-size: 27px;
+    color: #650D28;
+    margin-bottom: 9px;
 }
 
 .subtitle {
-    color: #97717d;
+    color: #97717D;
     font-size: 13px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
 }
+
+/* INFO SECTIONS */
 
 .info {
     text-align: left;
-    border-top: 1px solid #ead5dc;
-    padding: 17px 5px;
+    border-top: 1px solid #EAD5DC;
+    padding: 23px 8px;
 }
 
 .info h3 {
-    color: #760f32;
-    font-size: 15px;
-    margin-bottom: 8px;
+    color: #760F32;
+    font-size: 17px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
 
 .info p {
     font-size: 14px;
-    color: #70525d;
-    line-height: 1.8;
+    color: #70525D;
+    line-height: 1.9;
 }
 
+/* JOURNEY CARDS */
+
+.journey-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.journey-item {
+    background: #FFF5F8;
+    border: 1px solid #F0D5DF;
+    border-radius: 15px;
+    padding: 16px;
+    transition: 0.3s;
+}
+
+.journey-item:hover {
+    transform: translateX(5px);
+    border-color: #DDA5B8;
+}
+
+.journey-item h4 {
+    color: #760F32;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.journey-item p {
+    font-size: 13px;
+}
+
+/* FUTURE GOAL */
+
+.goal {
+    background: linear-gradient(135deg, #FFF0F5, #FFFFFF);
+    border: 1px solid #EAD5DC;
+    border-radius: 17px;
+    padding: 20px;
+    line-height: 1.9;
+}
+
+/* SOCIAL LINK */
+
 .info a {
-    color: #a51c50;
+    color: #A51E50;
     text-decoration: none;
+    font-weight: bold;
     overflow-wrap: anywhere;
 }
 
@@ -102,113 +224,347 @@ header p {
     text-decoration: underline;
 }
 
-.back {
-    display: inline-block;
-    margin-top: 25px;
-    background: #760f32;
-    color: white;
-    text-decoration: none;
-    padding: 12px 25px;
-    border-radius: 30px;
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
 }
 
+.button {
+    display: inline-block;
+    background: linear-gradient(135deg, #760F32, #A51E50);
+    color: white;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #4B071C;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
 footer {
-    background: #4b071c;
+    background: linear-gradient(135deg, #4B071C, #760F32);
     color: white;
     text-align: center;
-    padding: 22px;
+    padding: 30px 15px;
     font-size: 12px;
+    line-height: 2;
+    border-top: 5px solid #EBC4D1;
+}
+
+footer strong {
+    color: #F5D1DE;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+
+    nav {
+        padding: 15px 12px;
+    }
+
+    .nav-logo {
+        font-size: 13px;
+    }
+
+    header {
+        padding: 45px 12px 50px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .container {
+        margin: 22px auto;
+        padding: 0 12px 35px;
+    }
+
+    .profile {
+        padding: 27px 15px;
+        border-radius: 20px;
+    }
+
+    .photo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .profile h2 {
+        font-size: 22px;
+    }
+
+    .info {
+        padding: 20px 3px;
+    }
+
+    .info h3 {
+        font-size: 15px;
+    }
+
+    .info p {
+        font-size: 13px;
+    }
+
+    .journey-item {
+        padding: 14px;
+    }
+
+    .button {
+        padding: 12px 19px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="index.html" class="nav-logo">
+        FOUR FRIENDS
+    </a>
+
+    <a href="index.html" class="nav-home">
+        HOME
+    </a>
+</nav>
+
+<!-- HEADER -->
+
 <header>
-    <h1>FOUR FRIENDS</h1>
-    <p>OUR STORIES – OUR FRIENDSHIP</p>
+
+    <h1>MY PERSONAL PROFILE</h1>
+
+    <p>FOUR FRIENDS – OUR STORIES</p>
+
 </header>
+
+<!-- PROFILE CONTENT -->
 
 <div class="container">
 
     <div class="profile">
 
-        <img class="photo" src="sumon.jpg" alt="Mohammod Sumon">
+        <!-- PROFILE PHOTO -->
+
+        <img class="photo"
+             src="sumon.jpg"
+             alt="Mohammod Sumon">
 
         <h2>Mohammod Sumon</h2>
-        <p class="subtitle">A Member of FOUR FRIENDS</p>
+
+        <p class="subtitle">
+            A Member of FOUR FRIENDS
+        </p>
+
+        <!-- ABOUT ME -->
 
         <div class="info">
+
             <h3>About Me</h3>
+
             <p>
                 Welcome to my personal profile.
-                I am Mohammod Sumon.
+                I am Mohammod Sumon, a student who enjoys
+                exploring new places, photography and learning
+                new things. I am passionate about technology
+                and interested in building my future through
+                creativity and knowledge.
             </p>
+
         </div>
 
+        <!-- EDUCATION -->
+
         <div class="info">
+
             <h3>Educational Qualification</h3>
-            <p>College – Intermediate First Year</p>
+
+            <p>
+                College – Intermediate First Year
+            </p>
+
         </div>
 
+        <!-- CURRENT ACTIVITIES -->
+
         <div class="info">
+
             <h3>Current Activities</h3>
+
             <p>
                 I am a boy from SOS Children's Villages Bangladesh.
             </p>
+
         </div>
 
+        <!-- MY JOURNEY -->
+
         <div class="info">
+
             <h3>My Journey</h3>
-            <p>
-                1. Travelling – Exploring different places and enjoying new experiences.<br>
-                2. Photography – Capturing beautiful moments through my camera.<br>
-                3. Exploring New Areas – Discovering new places and learning about them.<br>
-                4. Video Games – Enjoying different video games in my free time.<br>
-                5. Bike Riding with My Friend Circle – Exploring places and creating memories with my friends.
-            </p>
+
+            <div class="journey-list">
+
+                <div class="journey-item">
+                    <h4>Travelling</h4>
+                    <p>
+                        Exploring different places and enjoying
+                        new experiences.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h4>Photography</h4>
+                    <p>
+                        Capturing beautiful moments through
+                        my camera.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h4>Exploring New Areas</h4>
+                    <p>
+                        Discovering new places and learning
+                        about them.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h4>Video Games</h4>
+                    <p>
+                        Enjoying different video games
+                        in my free time.
+                    </p>
+                </div>
+
+                <div class="journey-item">
+                    <h4>Bike Riding with My Friend Circle</h4>
+                    <p>
+                        Exploring places and creating memories
+                        with my friends.
+                    </p>
+                </div>
+
+            </div>
+
         </div>
 
+        <!-- FUTURE GOAL -->
+
         <div class="info">
+
             <h3>My Future Goal</h3>
-            <p>
-                My dream is to become a skilled Web Developer
-                in the future. I want to improve my coding skills,
-                learn new technologies, and create beautiful and
-                useful websites through my knowledge and creativity.
-            </p>
+
+            <div class="goal">
+
+                <p>
+                    My dream is to become a skilled Web Developer
+                    in the future. I want to improve my coding skills,
+                    learn new technologies, and create beautiful and
+                    useful websites through my knowledge and creativity.
+                </p>
+
+            </div>
+
         </div>
 
+        <!-- ADDRESS -->
+
         <div class="info">
+
             <h3>Current Address</h3>
-            <p>Dhaka, Mirpur-1, Bangladesh</p>
+
+            <p>
+                Dhaka, Mirpur-1, Bangladesh
+            </p>
+
         </div>
 
+        <!-- EDUCATIONAL INSTITUTION -->
+
         <div class="info">
+
             <h3>Educational Institution</h3>
-            <p>Shyamoli Ideal Technical School and College</p>
+
+            <p>
+                Shyamoli Ideal Technical School and College
+            </p>
+
         </div>
 
+        <!-- CONTACT -->
+
         <div class="info">
+
             <h3>Contact Information</h3>
+
             <p>
                 Instagram:
                 <a href="https://www.instagram.com/its_sumon_0.1/"
-                   target="_blank" rel="noopener noreferrer">
+                   target="_blank"
+                   rel="noopener noreferrer">
                     @its_sumon_0.1
                 </a>
             </p>
+
         </div>
 
-        <a class="back" href="index.html">← Back to Home</a>
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <a href="index.html" class="button">
+                ← BACK TO HOME
+            </a>
+
+            <a href="https://www.instagram.com/its_sumon_0.1/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button">
+                VISIT INSTAGRAM
+            </a>
+
+        </div>
 
     </div>
 
 </div>
 
+<!-- FOOTER -->
+
 <footer>
-    FOUR FRIENDS – OUR STORIES<br>
+
+    <strong>FOUR FRIENDS – OUR STORIES</strong>
+
+    <br>
+
+    Mohammod Sumon | Personal Profile
+
+    <br>
+
     © 2026 All Rights Reserved
+
 </footer>
 
 </body>
