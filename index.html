@@ -4,7 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="DQymJDxptyw-bhN4Z6hKpw21jIMgfT7KCleW8JcDGVE" />
+
+<meta name="google-site-verification" content="DQymJDxptyw-bhN4Z6hKpw21jIMgfT7KCleW8JcDGVE">
+
+<meta name="description" content="FOUR FRIENDS – OUR STORIES. Meet four friends, explore their profiles, journeys, dreams and friendship.">
+
+<meta name="theme-color" content="#4B071C">
 
 <title>FOUR FRIENDS – OUR STORIES</title>
 
@@ -13,6 +18,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 :root {
@@ -20,18 +26,60 @@
     --dark: #4B071C;
     --deep: #850F38;
     --white: #FFF8FA;
-    --soft: #FFF5F8;
+    --soft: #FFF1F5;
     --pink: #EBC4D1;
     --text: #54152B;
+    --muted: #896A76;
 }
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
     background: var(--white);
     color: var(--text);
+    overflow-x: hidden;
 }
 
-/* HEADER */
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(75, 7, 28, 0.97);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 18px #4B071C25;
+}
+
+.nav-logo {
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #FFE8EF;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #EBC4D1;
+}
+
+/* HERO */
 
 header {
     position: relative;
@@ -44,89 +92,132 @@ header {
     );
     color: white;
     text-align: center;
-    padding: 65px 15px 75px;
-    border-bottom: 6px solid #EBC4D1;
+    padding: 85px 18px 95px;
+    border-bottom: 6px solid var(--pink);
 }
 
-header::before {
-    content: "";
-    position: absolute;
-    width: 240px;
-    height: 240px;
-    border: 1px solid #ffffff25;
-    border-radius: 50%;
-    top: -120px;
-    right: -70px;
-}
-
+header::before,
 header::after {
     content: "";
     position: absolute;
-    width: 190px;
-    height: 190px;
-    border: 1px solid #ffffff20;
+    border: 1px solid #ffffff25;
     border-radius: 50%;
-    bottom: -120px;
-    left: -65px;
+    pointer-events: none;
+}
+
+header::before {
+    width: 300px;
+    height: 300px;
+    top: -150px;
+    right: -80px;
+}
+
+header::after {
+    width: 240px;
+    height: 240px;
+    bottom: -150px;
+    left: -80px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
 
 .logo {
     font-size: 12px;
-    letter-spacing: 5px;
+    letter-spacing: 6px;
     color: #F5DDE5;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 header h1 {
-    font-size: 38px;
-    letter-spacing: 4px;
-    margin-bottom: 14px;
-    font-weight: 800;
+    font-size: clamp(35px, 7vw, 58px);
+    letter-spacing: 5px;
+    margin-bottom: 17px;
+    font-weight: 900;
 }
 
 header p {
     font-size: 13px;
     color: #FFE8EF;
     letter-spacing: 3px;
+    line-height: 1.8;
 }
 
-/* INTRO */
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+    background: white;
+    color: var(--maroon);
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
 
-.intro {
+.hero-button:hover {
+    background: var(--pink);
+    transform: translateY(-4px);
+}
+
+/* DATE AND TIME */
+
+.datetime {
     text-align: center;
-    padding: 48px 15px 30px;
+    padding: 18px 10px;
+    background: #FFF0F5;
+    border-bottom: 1px solid #F0D5DF;
 }
 
-.intro h2 {
-    font-size: 27px;
+#clock {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--maroon);
+}
+
+#date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* SECTION COMMON */
+
+.section-heading {
+    text-align: center;
+    padding: 65px 15px 35px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
     color: var(--maroon);
     margin-bottom: 13px;
 }
 
-.intro-line {
+.section-line {
     width: 65px;
     height: 4px;
-    background: linear-gradient(
-        90deg,
-        #760F32,
-        #D66A91
-    );
+    background: linear-gradient(90deg, #760F32, #D66A91);
     border-radius: 10px;
-    margin: 0 auto 18px;
+    margin: 0 auto 17px;
 }
 
-.intro p {
-    font-size: 14px;
-    color: #896A76;
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
     line-height: 1.9;
 }
 
-/* FRIEND SECTION */
+/* FRIEND CARDS */
 
 .container {
-    max-width: 950px;
+    max-width: 1050px;
     margin: auto;
-    padding: 20px 18px 60px;
+    padding: 15px 20px 65px;
 }
 
 .friends {
@@ -135,20 +226,14 @@ header p {
     gap: 25px;
 }
 
-/* PROFILE CARD */
-
 .card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(
-        180deg,
-        #FFFFFF,
-        #FFF5F8
-    );
+    background: linear-gradient(180deg, #FFFFFF, #FFF5F8);
     border: 1px solid #F0D5DF;
     border-radius: 25px;
     text-align: center;
-    padding: 30px 15px 28px;
+    padding: 35px 15px 30px;
     box-shadow: 0 9px 28px rgba(91, 12, 39, 0.09);
     transition: 0.35s ease;
 }
@@ -160,12 +245,7 @@ header p {
     left: 0;
     width: 100%;
     height: 6px;
-    background: linear-gradient(
-        90deg,
-        #4B071C,
-        #760F32,
-        #D66A91
-    );
+    background: linear-gradient(90deg, #4B071C, #760F32, #D66A91);
 }
 
 .card:hover {
@@ -173,8 +253,6 @@ header p {
     box-shadow: 0 16px 35px rgba(91, 12, 39, 0.16);
     border-color: #DDA5B8;
 }
-
-/* PROFILE PHOTO */
 
 .photo {
     width: 125px;
@@ -190,33 +268,31 @@ header p {
 }
 
 .card:hover .photo {
-    transform: scale(1.04);
+    transform: scale(1.05);
     outline-color: #E9B9CA;
 }
 
-/* NAME */
-
 .card h3 {
     color: #590B25;
-    font-size: 17px;
-    margin-bottom: 20px;
-    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 800;
 }
 
-/* PROFILE BUTTON */
+.card .role {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
 
 .card a {
     display: inline-block;
-    background: linear-gradient(
-        135deg,
-        #760F32,
-        #A51E50
-    );
+    background: linear-gradient(135deg, #760F32, #A51E50);
     color: white;
     text-decoration: none;
-    padding: 12px 25px;
+    padding: 12px 26px;
     border-radius: 30px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
     box-shadow: 0 5px 13px #760F3230;
@@ -225,83 +301,156 @@ header p {
 
 .card a:hover {
     background: #4B071C;
-    box-shadow: 0 7px 18px #4B071C40;
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
-/* FRIENDSHIP SECTION */
+/* FRIENDSHIP */
 
 .friendship {
-    max-width: 750px;
-    margin: 0 auto 55px;
-    padding: 30px 20px;
+    max-width: 850px;
+    margin: 0 auto 65px;
+    padding: 45px 25px;
     text-align: center;
-    background: linear-gradient(
-        135deg,
-        #FFF0F5,
-        #FFFFFF
-    );
+    background: linear-gradient(135deg, #FFF0F5, #FFFFFF);
     border: 1px solid #F0D5DF;
-    border-radius: 22px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #760F3210;
 }
 
 .friendship h2 {
     color: #760F32;
-    font-size: 20px;
-    margin-bottom: 12px;
+    font-size: 25px;
+    margin-bottom: 17px;
 }
 
 .friendship p {
     color: #896A76;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* WEBSITE VISION */
+
+.vision {
+    background: #FFF0F5;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.vision h2 {
+    color: var(--maroon);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.vision p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 2;
 }
 
 /* FOOTER */
 
 footer {
-    background: linear-gradient(
-        135deg,
-        #4B071C,
-        #760F32
-    );
+    background: linear-gradient(135deg, #4B071C, #760F32);
     color: white;
     text-align: center;
-    padding: 32px 15px;
+    padding: 38px 15px;
     font-size: 12px;
-    line-height: 2;
+    line-height: 2.2;
     border-top: 5px solid #EBC4D1;
 }
 
-footer span {
+footer .footer-title {
     color: #F5D1DE;
-    font-weight: bold;
+    font-size: 16px;
+    font-weight: 800;
     letter-spacing: 2px;
+}
+
+footer p {
+    color: #F9DDE6;
+    margin-top: 8px;
+}
+
+footer .copyright {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #EBC4D1;
+}
+
+/* BACK TO TOP */
+
+.top-button {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #4B071C40;
+    z-index: 999;
+    transition: 0.3s;
+}
+
+.top-button:hover {
+    background: var(--dark);
+    transform: translateY(-4px);
 }
 
 /* MOBILE */
 
-@media(max-width: 480px) {
+@media(max-width: 600px) {
+
+    nav {
+        padding: 14px 12px;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .nav-logo {
+        font-size: 15px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
 
     header {
-        padding: 55px 12px 60px;
+        padding: 65px 12px 70px;
     }
 
     header h1 {
-        font-size: 29px;
+        font-size: 32px;
         letter-spacing: 3px;
     }
 
     header p {
-        font-size: 11px;
+        font-size: 10px;
         letter-spacing: 2px;
     }
 
-    .intro {
-        padding-top: 38px;
+    .logo {
+        font-size: 10px;
+        letter-spacing: 4px;
     }
 
-    .intro h2 {
+    .section-heading {
+        padding-top: 48px;
+    }
+
+    .section-heading h2 {
         font-size: 23px;
     }
 
@@ -325,7 +474,11 @@ footer span {
     .card h3 {
         font-size: 13px;
         min-height: 32px;
-        margin-bottom: 14px;
+    }
+
+    .card .role {
+        font-size: 10px;
+        min-height: 28px;
     }
 
     .card a {
@@ -335,12 +488,26 @@ footer span {
     }
 
     .friendship {
-        margin: 0 15px 40px;
-        padding: 25px 15px;
+        margin: 0 15px 45px;
+        padding: 30px 15px;
     }
 
     .friendship h2 {
-        font-size: 18px;
+        font-size: 20px;
+    }
+
+    .friendship p {
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 350px) {
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
     }
 }
 </style>
@@ -348,19 +515,50 @@ footer span {
 
 <body>
 
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#" class="nav-logo">FOUR FRIENDS</a>
+
+    <div class="nav-links">
+        <a href="#">HOME</a>
+        <a href="#friends">FRIENDS</a>
+        <a href="#about">ABOUT</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
 <header>
-    <div class="logo">WELCOME TO OUR WORLD</div>
+    <div class="hero-content">
 
-    <h1>FOUR FRIENDS</h1>
+        <div class="logo">WELCOME TO OUR WORLD</div>
 
-    <p>OUR STORIES • OUR FRIENDSHIP</p>
+        <h1>FOUR FRIENDS</h1>
+
+        <p>OUR STORIES • OUR FRIENDSHIP</p>
+
+        <a href="#friends" class="hero-button">
+            MEET OUR FRIENDS
+        </a>
+
+    </div>
 </header>
 
-<section class="intro">
+<!-- LIVE DATE AND TIME -->
+
+<section class="datetime">
+    <div id="clock">Loading time...</div>
+    <div id="date">Loading date...</div>
+</section>
+
+<!-- INTRO -->
+
+<section class="section-heading" id="friends">
 
     <h2>Meet Our Four Friends</h2>
 
-    <div class="intro-line"></div>
+    <div class="section-line"></div>
 
     <p>
         Four Different Personalities,<br>
@@ -369,55 +567,75 @@ footer span {
 
 </section>
 
+<!-- PROFILE CARDS -->
+
 <div class="container">
 
     <div class="friends">
 
         <div class="card">
+
             <img class="photo"
                  src="sumon.jpg"
                  alt="Mohammod Sumon">
 
             <h3>Mohammod Sumon</h3>
 
+            <p class="role">FOUR FRIENDS MEMBER</p>
+
             <a href="sumon.html">VIEW PROFILE</a>
+
         </div>
 
         <div class="card">
+
             <img class="photo"
                  src="namir.jpg"
                  alt="Namir Askari">
 
             <h3>Namir Askari</h3>
 
+            <p class="role">FOUR FRIENDS MEMBER</p>
+
             <a href="namir.html">VIEW PROFILE</a>
+
         </div>
 
         <div class="card">
+
             <img class="photo"
                  src="robin.jpg"
                  alt="Robin Chowdhury">
 
             <h3>Robin Chowdhury</h3>
 
+            <p class="role">FOUR FRIENDS MEMBER</p>
+
             <a href="robin.html">VIEW PROFILE</a>
+
         </div>
 
         <div class="card">
+
             <img class="photo"
                  src="jakiya.jpg"
                  alt="Jakiya Sultana">
 
             <h3>Jakiya Sultana</h3>
 
+            <p class="role">FOUR FRIENDS MEMBER</p>
+
             <a href="jakiya.html">VIEW PROFILE</a>
+
         </div>
 
     </div>
 
 </div>
 
-<section class="friendship">
+<!-- FRIENDSHIP SECTION -->
+
+<section class="friendship" id="about">
 
     <h2>One Friendship, Four Stories</h2>
 
@@ -426,15 +644,95 @@ footer span {
         But One Special Friendship.
         <br>
         Together We Create Beautiful Memories.
+        <br><br>
+        Welcome to FOUR FRIENDS – OUR STORIES.
+        A place to discover our journeys,
+        dreams, experiences and friendship.
     </p>
 
 </section>
 
+<!-- WEBSITE VISION -->
+
+<section class="vision">
+
+    <h2>Our World, Our Memories</h2>
+
+    <p>
+        This website represents four different personalities
+        connected by one beautiful friendship.
+        Explore our profiles and discover our individual
+        journeys, interests and dreams.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
 <footer>
-    <span>FOUR FRIENDS – OUR STORIES</span><br>
-    Made With Friendship & Love<br>
-    © 2026 All Rights Reserved
+
+    <div class="footer-title">
+        FOUR FRIENDS – OUR STORIES
+    </div>
+
+    <p>
+        Four Friends. One Beautiful Journey.
+        <br>
+        Made With Friendship & Love
+    </p>
+
+    <div class="copyright">
+        © 2026 FOUR FRIENDS. All Rights Reserved.
+    </div>
+
 </footer>
+
+<!-- BACK TO TOP -->
+
+<button class="top-button"
+        onclick="window.scrollTo({top:0, behavior:'smooth'})"
+        aria-label="Back to top">
+    ↑
+</button>
+
+<!-- LIVE CLOCK SCRIPT -->
+
+<script>
+
+function updateDateTime() {
+
+    const now = new Date();
+
+    const time = now.toLocaleTimeString(
+        'en-BD',
+        {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        }
+    );
+
+    const date = now.toLocaleDateString(
+        'en-BD',
+        {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        }
+    );
+
+    document.getElementById('clock').textContent = time;
+
+    document.getElementById('date').textContent = date;
+}
+
+updateDateTime();
+
+setInterval(updateDateTime, 1000);
+
+</script>
 
 </body>
 </html>
