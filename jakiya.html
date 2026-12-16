@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +30,139 @@ body {
     font-family: 'Segoe UI', Arial, sans-serif;
     background: var(--white);
     color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ELEGANT SPARKLE ANIMATION */
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes elegantGlow {
+    0%, 100% {
+        box-shadow: 0 15px 40px #4B071C30, 0 0 12px #EBC4D150;
+    }
+    50% {
+        box-shadow: 0 18px 45px #4B071C40, 0 0 28px #EBC4D1A0;
+    }
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.92);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.6) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(45deg);
+    }
+}
+
+@keyframes titleShine {
+    from { width: 0; }
+    to { width: 55px; }
+}
+
+nav {
+    animation: pageReveal 0.8s ease both;
+}
+
+.hero-text {
+    animation: pageReveal 1s ease 0.2s both;
+}
+
+.hero-image {
+    animation: photoReveal 1.2s ease 0.4s both;
+}
+
+.profile-photo {
+    animation: elegantGlow 4s ease-in-out infinite;
+}
+
+.hero-image::after {
+    content: "✦";
+    position: absolute;
+    top: 8%;
+    right: 10%;
+    color: var(--deep);
+    font-size: 27px;
+    animation: sparkle 2.5s ease-in-out infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-image::before {
+    animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.section-title {
+    animation: pageReveal 0.9s ease both;
+}
+
+.section-title div {
+    animation: titleShine 1.2s ease 0.5s both;
+}
+
+.about-content {
+    animation: pageReveal 1s ease 0.3s both;
+}
+
+.education-card {
+    animation: pageReveal 1s ease 0.3s both;
+}
+
+.journey-card {
+    animation: pageReveal 0.8s ease both;
+}
+
+.journey-card:nth-child(1) { animation-delay: 0.1s; }
+.journey-card:nth-child(2) { animation-delay: 0.2s; }
+.journey-card:nth-child(3) { animation-delay: 0.3s; }
+.journey-card:nth-child(4) { animation-delay: 0.4s; }
+.journey-card:nth-child(5) { animation-delay: 0.5s; }
+
+.activity-box {
+    animation: pageReveal 1s ease 0.3s both;
+}
+
+.goal-box {
+    animation: pageReveal 1s ease 0.3s both;
+}
+
+.contact-box {
+    animation: pageReveal 1s ease 0.3s both;
+}
+
+footer {
+    animation: pageReveal 1s ease both;
 }
 
 /* NAVIGATION */
@@ -81,8 +214,7 @@ nav {
     align-items: center;
     gap: 35px;
     overflow: hidden;
-    background:
-        linear-gradient(115deg, #FFF8FA 65%, #F8E5EC 65%);
+    background: linear-gradient(115deg, #FFF8FA 65%, #F8E5EC 65%);
 }
 
 .hero-text {
@@ -481,6 +613,19 @@ footer strong {
         padding: 23px 18px;
     }
 }
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
 
@@ -757,3 +902,4 @@ footer strong {
 
 </body>
 </html>
+```
