@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +30,137 @@ body {
     font-family: 'Segoe UI', Arial, sans-serif;
     background: var(--white);
     color: var(--text);
+    overflow-x: hidden;
+}
+
+/* TRAVEL JOURNEY ANIMATION */
+
+@keyframes journeyText {
+    0% {
+        opacity: 0;
+        transform: translateX(-45px);
+        filter: blur(7px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes journeyPhoto {
+    0% {
+        opacity: 0;
+        transform: translateX(65px) scale(0.88) rotate(5deg);
+        filter: blur(8px);
+    }
+    70% {
+        transform: translateX(-5px) scale(1.02) rotate(-1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes journeyLine {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 55px;
+        opacity: 1;
+    }
+}
+
+@keyframes journeyCard {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatingPhoto {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+nav {
+    animation: journeyText 0.8s ease both;
+}
+
+.hero-label {
+    animation: journeyText 0.8s ease 0.2s both;
+}
+
+.hero h1 {
+    animation: journeyText 0.9s ease 0.4s both;
+}
+
+.hero-description {
+    animation: journeyText 0.9s ease 0.6s both;
+}
+
+.hero-buttons {
+    animation: journeyText 0.9s ease 0.8s both;
+}
+
+.hero-image {
+    animation: journeyPhoto 1.2s cubic-bezier(.2,.8,.2,1) 0.3s both;
+}
+
+.hero-image::before {
+    animation: floatingPhoto 4s ease-in-out 1.5s infinite;
+}
+
+.profile-photo {
+    animation: floatingPhoto 4s ease-in-out 1.5s infinite;
+}
+
+.section-title {
+    animation: journeyCard 0.9s ease both;
+}
+
+.section-title div {
+    animation: journeyLine 1s ease 0.4s both;
+}
+
+.about-content,
+.education-card,
+.interest-box,
+.goal-box,
+.contact-box {
+    animation: journeyCard 1s ease both;
+}
+
+.hobby-card {
+    animation: journeyCard 0.8s ease both;
+}
+
+.hobby-card:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+.hobby-card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.hobby-card:nth-child(3) {
+    animation-delay: 0.45s;
+}
+
+footer {
+    animation: journeyCard 1s ease both;
 }
 
 /* NAVIGATION */
@@ -495,6 +626,18 @@ footer strong {
         padding: 23px 18px;
     }
 }
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
 </style>
 </head>
 
@@ -755,3 +898,4 @@ footer strong {
 
 </body>
 </html>
+```
