@@ -155,28 +155,222 @@ nav {
     animation: cinematicCard 0.9s ease both;
 }
 
-.hobby-card:nth-child(1) {
-    animation-delay: 0.1s;
-}
-
-.hobby-card:nth-child(2) {
-    animation-delay: 0.2s;
-}
-
-.hobby-card:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-.hobby-card:nth-child(4) {
-    animation-delay: 0.4s;
-}
-
-.hobby-card:nth-child(5) {
-    animation-delay: 0.5s;
-}
+.hobby-card:nth-child(1) { animation-delay: 0.1s; }
+.hobby-card:nth-child(2) { animation-delay: 0.2s; }
+.hobby-card:nth-child(3) { animation-delay: 0.3s; }
+.hobby-card:nth-child(4) { animation-delay: 0.4s; }
+.hobby-card:nth-child(5) { animation-delay: 0.5s; }
 
 footer {
     animation: cinematicFade 1.2s ease both;
+}
+
+/* DARK CINEMATIC ANIME EFFECT */
+
+.cinematic-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    overflow: hidden;
+    background: transparent;
+}
+
+.dark-reveal {
+    position: absolute;
+    inset: 0;
+    background: #10030a;
+    opacity: 0;
+    animation: darkOpening 1.5s ease-out both;
+}
+
+@keyframes darkOpening {
+    0% {
+        opacity: 0.92;
+    }
+    35% {
+        opacity: 0.72;
+    }
+    65% {
+        opacity: 0.25;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* LIGHTNING FLASH */
+
+.lightning-flash {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 225, 240, 0.45);
+    opacity: 0;
+    animation: lightningFlash 5s linear infinite;
+}
+
+@keyframes lightningFlash {
+    0%, 8%, 10%, 100% {
+        opacity: 0;
+    }
+    8.5% {
+        opacity: 0.65;
+    }
+    9% {
+        opacity: 0.08;
+    }
+    9.5% {
+        opacity: 0.45;
+    }
+    10% {
+        opacity: 0;
+    }
+}
+
+/* RED ENERGY WAVES */
+
+.energy-wave {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 2px solid rgba(165, 30, 80, 0.5);
+    border-radius: 50%;
+    box-shadow:
+        0 0 15px #A51E50,
+        inset 0 0 20px #A51E5040;
+    opacity: 0;
+    animation: energyExpand 4s ease-out infinite;
+}
+
+.energy-wave:nth-child(1) {
+    top: 15%;
+    left: -100px;
+}
+
+.energy-wave:nth-child(2) {
+    bottom: 5%;
+    right: -100px;
+    animation-delay: 1.5s;
+}
+
+.energy-wave:nth-child(3) {
+    top: 45%;
+    left: 45%;
+    animation-delay: 2.5s;
+}
+
+@keyframes energyExpand {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.65;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+/* RED ENERGY PARTICLES */
+
+.energy-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ff315f;
+    box-shadow:
+        0 0 8px #ff315f,
+        0 0 18px #e60046;
+    opacity: 0;
+    animation: particleRise linear infinite;
+}
+
+@keyframes particleRise {
+    0% {
+        transform: translateY(30px) scale(0.3);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* CINEMATIC HERO AURA */
+
+.hero-image {
+    isolation: isolate;
+}
+
+.hero-image::after {
+    content: "⚡";
+    position: absolute;
+    top: 5%;
+    right: 8%;
+    z-index: 3;
+    color: #e60046;
+    font-size: 30px;
+    text-shadow:
+        0 0 8px #ff315f,
+        0 0 20px #e60046;
+    animation: lightningSymbol 2.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes lightningSymbol {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8) rotate(-10deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(10deg);
+    }
+}
+
+.profile-photo {
+    animation: photoEnergy 3.5s ease-in-out 1.5s infinite;
+}
+
+@keyframes photoEnergy {
+    0%, 100% {
+        box-shadow:
+            0 15px 40px #4B071C30,
+            0 0 12px #A51E5060;
+    }
+    50% {
+        box-shadow:
+            0 18px 45px #4B071C50,
+            0 0 22px #ff315f,
+            0 0 45px #A51E50;
+    }
+}
+
+/* NAME ENERGY REVEAL */
+
+.hero h1 span {
+    text-shadow: 0 0 15px #A51E5030;
+    animation: nameEnergy 3s ease-in-out infinite;
+}
+
+@keyframes nameEnergy {
+    0%, 100% {
+        text-shadow: 0 0 5px #A51E5020;
+    }
+    50% {
+        text-shadow:
+            0 0 8px #ff315f80,
+            0 0 20px #A51E5060;
+    }
 }
 
 /* NAVIGATION */
@@ -641,6 +835,11 @@ footer strong {
     .contact-box {
         padding: 23px 18px;
     }
+
+    .energy-wave {
+        width: 180px;
+        height: 180px;
+    }
 }
 
 /* ACCESSIBILITY */
@@ -653,11 +852,26 @@ footer strong {
         scroll-behavior: auto !important;
         transition: none !important;
     }
+
+    .cinematic-layer {
+        display: none;
+    }
 }
 </style>
 </head>
 
 <body>
+
+<!-- DARK CINEMATIC ANIMATION LAYER -->
+
+<div class="cinematic-layer" id="cinematicLayer" aria-hidden="true">
+    <div class="dark-reveal"></div>
+    <div class="lightning-flash"></div>
+
+    <div class="energy-wave"></div>
+    <div class="energy-wave"></div>
+    <div class="energy-wave"></div>
+</div>
 
 <!-- NAVIGATION -->
 
@@ -928,6 +1142,7 @@ footer strong {
     ↑
 </button>
 
-</body>
-</html>
-```
+<!-- ENERGY PARTICLE GENERATOR -->
+
+<script>
+const cinematicLayer = document.getElementById("cinemat
