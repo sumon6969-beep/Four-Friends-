@@ -32,6 +32,70 @@ body {
     color: var(--text);
 }
 
+/* ROYAL REVEAL ANIMATION */
+
+@keyframes royalReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes royalPhoto {
+    0% {
+        opacity: 0;
+        transform: scale(0.75) rotate(5deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.04) rotate(-2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+nav {
+    animation: royalReveal 0.8s ease both;
+}
+
+.hero-label {
+    animation: royalReveal 0.8s ease 0.2s both;
+}
+
+.hero h1 {
+    animation: royalReveal 0.9s ease 0.4s both;
+}
+
+.hero-description {
+    animation: royalReveal 0.9s ease 0.6s both;
+}
+
+.hero-buttons {
+    animation: royalReveal 0.9s ease 0.8s both;
+}
+
+.hero-image {
+    animation: royalPhoto 1.2s cubic-bezier(.2,.8,.2,1) 0.3s both;
+}
+
+.section-title,
+.about-content,
+.education-card,
+.journey-card,
+.activity-box,
+.goal-box,
+.contact-box {
+    animation: royalReveal 1s ease both;
+}
+
 /* NAVIGATION */
 
 nav {
@@ -81,8 +145,7 @@ nav {
     align-items: center;
     gap: 35px;
     overflow: hidden;
-    background:
-        linear-gradient(115deg, #FFF8FA 65%, #F8E5EC 65%);
+    background: linear-gradient(115deg, #FFF8FA 65%, #F8E5EC 65%);
 }
 
 .hero-text {
@@ -479,6 +542,15 @@ footer strong {
     .goal-box,
     .contact-box {
         padding: 23px 18px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
     }
 }
 </style>
