@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +20,8 @@
     --maroon: #760F32;
     --dark: #4B071C;
     --deep: #A51E50;
-    --pink: #EBC4D1;
+    --pink: #F5A9C8;
+    --light-pink: #FFD6E7;
     --white: #FFF8FA;
     --text: #54152B;
     --muted: #806773;
@@ -33,133 +34,93 @@ body {
     overflow-x: hidden;
 }
 
-/* ORIGINAL PAGE ANIMATIONS */
+/* =========================
+   SAKURA INTRO SCREEN
+========================= */
 
-@keyframes pageReveal {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-        filter: blur(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
-}
-
-@keyframes elegantGlow {
-    0%, 100% {
-        box-shadow: 0 15px 40px #4B071C30, 0 0 12px #EBC4D150;
-    }
-    50% {
-        box-shadow: 0 18px 45px #4B071C40, 0 0 28px #EBC4D1A0;
-    }
-}
-
-@keyframes photoReveal {
-    from {
-        opacity: 0;
-        transform: translateY(35px) scale(0.92);
-        filter: blur(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-    }
-}
-
-@keyframes gentleFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-
-@keyframes sparkle {
-    0%, 100% {
-        opacity: 0.15;
-        transform: scale(0.6) rotate(0deg);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1.2) rotate(45deg);
-    }
-}
-
-@keyframes titleShine {
-    from { width: 0; }
-    to { width: 55px; }
-}
-
-nav {
-    animation: pageReveal 0.8s ease both;
-}
-
-.hero-text {
-    animation: pageReveal 1s ease 0.2s both;
-}
-
-.hero-image {
-    animation: photoReveal 1.2s ease 0.4s both;
-}
-
-.profile-photo {
-    animation: elegantGlow 4s ease-in-out infinite;
-}
-
-.hero-image::after {
-    content: "✦";
-    position: absolute;
-    top: 8%;
-    right: 10%;
-    color: var(--deep);
-    font-size: 27px;
-    animation: sparkle 2.5s ease-in-out infinite;
-    z-index: 2;
+.sakura-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle, #A51E50 0%, #4B071C 65%, #26000E 100%);
+    color: white;
+    animation: introExit 1s ease 3s forwards;
     pointer-events: none;
 }
 
-.hero-image::before {
-    animation: gentleFloat 5s ease-in-out infinite;
+.intro-flower {
+    font-size: 75px;
+    animation: flowerBloom 1.5s ease-out both,
+               flowerGlow 2s ease-in-out 1.2s infinite;
+    filter: drop-shadow(0 0 20px #FFB6D9);
 }
 
-.section-title {
-    animation: pageReveal 0.9s ease both;
+.intro-title {
+    margin-top: 20px;
+    font-size: clamp(22px, 5vw, 34px);
+    letter-spacing: 4px;
+    text-align: center;
+    animation: introText 1.3s ease 0.5s both;
+    text-shadow: 0 0 15px #FF9FC5;
 }
 
-.section-title div {
-    animation: titleShine 1.2s ease 0.5s both;
+.intro-subtitle {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #FFD6E7;
+    animation: introText 1.2s ease 1s both;
 }
 
-.about-content,
-.education-card,
-.activity-box,
-.goal-box,
-.contact-box {
-    animation: pageReveal 1s ease 0.3s both;
+.intro-ring {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid #FFB6D9;
+    border-radius: 50%;
+    animation: ringExpand 2s ease-out infinite;
 }
 
-.journey-card {
-    animation: pageReveal 0.8s ease both;
+@keyframes introExit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 
-.journey-card:nth-child(1) { animation-delay: 0.1s; }
-.journey-card:nth-child(2) { animation-delay: 0.2s; }
-.journey-card:nth-child(3) { animation-delay: 0.3s; }
-.journey-card:nth-child(4) { animation-delay: 0.4s; }
-.journey-card:nth-child(5) { animation-delay: 0.5s; }
-
-footer {
-    animation: pageReveal 1s ease both;
+@keyframes flowerBloom {
+    0% { transform: scale(0) rotate(-90deg); opacity: 0; }
+    70% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
 }
 
-/* SAKURA MAGICAL ANIME ANIMATION */
+@keyframes flowerGlow {
+    0%, 100% { filter: drop-shadow(0 0 10px #FFB6D9); }
+    50% { filter: drop-shadow(0 0 35px #FF69AD); }
+}
+
+@keyframes introText {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ringExpand {
+    0% { transform: scale(.7); opacity: .8; }
+    100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* =========================
+   SAKURA FALLING PETALS
+========================= */
 
 .sakura-layer {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
     overflow: hidden;
     pointer-events: none;
     z-index: 90;
@@ -167,13 +128,13 @@ footer {
 
 .sakura-petal {
     position: absolute;
-    top: -40px;
+    top: -35px;
     width: 13px;
     height: 17px;
-    background: linear-gradient(135deg, #fff0f6, #ff9fc5, #e95b98);
+    background: linear-gradient(135deg, #FFF0F6, #FF9FC5, #E95B98);
     border-radius: 2px 90% 2px 90%;
     opacity: 0;
-    box-shadow: 0 0 8px #ff9fc580;
+    box-shadow: 0 0 9px #FF9FC580;
     animation: sakuraFall linear infinite;
 }
 
@@ -182,107 +143,53 @@ footer {
         transform: translate3d(0, -30px, 0) rotate(0deg);
         opacity: 0;
     }
-    10% {
-        opacity: 0.9;
-    }
+    10% { opacity: .9; }
     50% {
-        transform: translate3d(70px, 50vh, 0) rotate(220deg);
-        opacity: 0.8;
-    }
-    90% {
-        opacity: 0.7;
+        transform: translate3d(65px, 50vh, 0) rotate(220deg);
+        opacity: .85;
     }
     100% {
-        transform: translate3d(-50px, 110vh, 0) rotate(520deg);
+        transform: translate3d(-45px, 110vh, 0) rotate(520deg);
         opacity: 0;
     }
 }
 
-/* SAKURA MAGICAL AURA */
+/* =========================
+   MAGICAL SPARKLES
+========================= */
 
-.hero-image {
-    isolation: isolate;
-    background: radial-gradient(
-        circle,
-        #ffb6d455 0%,
-        #ffb6d420 45%,
-        transparent 72%
-    );
+.sparkle-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 89;
+    overflow: hidden;
 }
 
-.hero-image::after {
-    text-shadow:
-        0 0 8px #ff69ad,
-        0 0 18px #ff69ad,
-        0 0 30px #e95b98;
+.sparkle-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #F5A9C8;
+    box-shadow: 0 0 12px #FF69AD, 0 0 22px #FF69AD;
+    animation: sparkleFloat 4s ease-in-out infinite;
 }
 
-.profile-photo {
-    animation:
-        sakuraEntrance 1.4s ease-out both,
-        sakuraAura 4s ease-in-out 1.4s infinite;
-}
-
-@keyframes sakuraEntrance {
-    0% {
-        opacity: 0;
-        transform: scale(0.65) rotate(-8deg);
-        filter: blur(12px) brightness(1.7);
-    }
-    65% {
-        opacity: 1;
-        transform: scale(1.06) rotate(2deg);
-        filter: blur(0) brightness(1.15);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) rotate(0);
-        filter: brightness(1);
-    }
-}
-
-@keyframes sakuraAura {
+@keyframes sparkleFloat {
     0%, 100% {
-        box-shadow:
-            0 15px 40px #4B071C30,
-            0 0 12px #ff9fc5,
-            0 0 25px #ff69ad60;
+        opacity: .1;
+        transform: translateY(0) scale(.5);
     }
     50% {
-        box-shadow:
-            0 18px 45px #4B071C40,
-            0 0 25px #ff9fc5,
-            0 0 50px #ff69ad,
-            0 0 70px #e95b9860;
-    }
-}
-
-/* ANIME TITLE ENTRANCE */
-
-.hero h1 {
-    animation: sakuraTitle 1.2s ease-out both;
-}
-
-@keyframes sakuraTitle {
-    0% {
-        opacity: 0;
-        transform: translateY(35px);
-        text-shadow: 0 0 25px #ff69ad;
-        filter: blur(8px);
-    }
-    70% {
         opacity: 1;
-        text-shadow: 0 0 18px #ff9fc5;
-        filter: blur(0);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-        text-shadow: none;
+        transform: translateY(-25px) scale(1.5);
     }
 }
 
-/* NAVIGATION */
+/* =========================
+   NAVIGATION
+========================= */
 
 nav {
     display: flex;
@@ -314,20 +221,22 @@ nav {
     color: var(--text);
     font-size: 12px;
     font-weight: 700;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .nav-links a:hover {
     color: var(--deep);
 }
 
-/* HERO */
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
     min-height: 530px;
     padding: 65px 8%;
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.1fr .9fr;
     align-items: center;
     gap: 35px;
     overflow: hidden;
@@ -336,6 +245,7 @@ nav {
 
 .hero-text {
     max-width: 550px;
+    animation: heroTextReveal 1.2s ease .3s both;
 }
 
 .hero-label {
@@ -351,10 +261,17 @@ nav {
     line-height: 1.15;
     color: var(--dark);
     margin-bottom: 18px;
+    animation: nameReveal 1.5s ease .7s both;
 }
 
 .hero h1 span {
     color: var(--deep);
+    background: linear-gradient(90deg, #A51E50, #F17BAE, #A51E50);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nameShine 4s linear infinite;
 }
 
 .hero-description {
@@ -380,7 +297,7 @@ nav {
     text-decoration: none;
     font-size: 12px;
     font-weight: 800;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .btn:hover {
@@ -398,13 +315,18 @@ nav {
     color: white;
 }
 
-/* HERO IMAGE */
+/* =========================
+   MAGICAL PHOTO REVEAL
+========================= */
 
 .hero-image {
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
+    isolation: isolate;
+    background: radial-gradient(circle, #FFB6D455, #FFB6D420 45%, transparent 72%);
+    animation: photoReveal 1.5s ease .5s both;
 }
 
 .hero-image::before {
@@ -415,6 +337,20 @@ nav {
     background: var(--maroon);
     border-radius: 150px 150px 25px 25px;
     transform: rotate(5deg);
+    animation: floatFrame 5s ease-in-out infinite;
+}
+
+.hero-image::after {
+    content: "✦";
+    position: absolute;
+    top: 8%;
+    right: 10%;
+    color: #E95B98;
+    font-size: 30px;
+    z-index: 3;
+    pointer-events: none;
+    text-shadow: 0 0 10px #FF69AD, 0 0 25px #FF69AD;
+    animation: sparkle 2s ease-in-out infinite;
 }
 
 .profile-photo {
@@ -426,9 +362,79 @@ nav {
     border-radius: 145px 145px 20px 20px;
     border: 8px solid white;
     box-shadow: 0 15px 40px #4B071C30;
+    animation: photoBloom 1.7s cubic-bezier(.2,.8,.2,1) .4s both,
+               sakuraAura 4s ease-in-out 2.2s infinite;
 }
 
-/* COMMON SECTION */
+@keyframes photoBloom {
+    0% {
+        opacity: 0;
+        transform: scale(.65) rotate(-8deg);
+        filter: blur(12px) brightness(1.7);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.06) rotate(2deg);
+        filter: blur(0) brightness(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+        filter: brightness(1);
+    }
+}
+
+@keyframes sakuraAura {
+    0%, 100% {
+        box-shadow: 0 15px 40px #4B071C30, 0 0 15px #FF9FC5;
+    }
+    50% {
+        box-shadow: 0 18px 45px #4B071C40,
+                    0 0 30px #FF9FC5,
+                    0 0 55px #FF69AD;
+    }
+}
+
+@keyframes photoReveal {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroTextReveal {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes nameShine {
+    to { background-position: 200% center; }
+}
+
+@keyframes floatFrame {
+    0%, 100% { transform: rotate(5deg) translateY(0); }
+    50% { transform: rotate(5deg) translateY(-9px); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: .2; transform: scale(.7) rotate(0); }
+    50% { opacity: 1; transform: scale(1.3) rotate(45deg); }
+}
+
+/* =========================
+   COMMON SECTION
+========================= */
 
 .section {
     padding: 75px 8%;
@@ -460,7 +466,31 @@ nav {
     margin: 15px auto 0;
 }
 
-/* ABOUT */
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(4px);
+    transition: opacity .9s ease, transform .9s ease, filter .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.journey-card.reveal:nth-child(2) { transition-delay: .1s; }
+.journey-card.reveal:nth-child(3) { transition-delay: .15s; }
+.journey-card.reveal:nth-child(4) { transition-delay: .2s; }
+.journey-card.reveal:nth-child(5) { transition-delay: .25s; }
+
+/* =========================
+   ABOUT
+========================= */
 
 .about {
     background: white;
@@ -482,7 +512,9 @@ nav {
     line-height: 2;
 }
 
-/* EDUCATION */
+/* =========================
+   EDUCATION
+========================= */
 
 .education {
     background: #FFF0F5;
@@ -509,7 +541,9 @@ nav {
     font-size: 14px;
 }
 
-/* JOURNEY */
+/* =========================
+   JOURNEY
+========================= */
 
 .journey-grid {
     display: grid;
@@ -524,7 +558,7 @@ nav {
     border: 1px solid #F0D5DF;
     border-radius: 17px;
     padding: 25px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .journey-card:hover {
@@ -544,7 +578,9 @@ nav {
     line-height: 1.8;
 }
 
-/* CURRENT ACTIVITIES */
+/* =========================
+   CURRENT ACTIVITIES
+========================= */
 
 .activities {
     background: #FFF0F5;
@@ -565,7 +601,9 @@ nav {
     line-height: 1.9;
 }
 
-/* FUTURE GOAL */
+/* =========================
+   FUTURE GOAL
+========================= */
 
 .goal-box {
     max-width: 800px;
@@ -575,6 +613,7 @@ nav {
     color: white;
     border-radius: 20px;
     text-align: center;
+    box-shadow: 0 10px 35px #A51E5030;
 }
 
 .goal-box h3 {
@@ -588,7 +627,9 @@ nav {
     line-height: 2;
 }
 
-/* CONTACT */
+/* =========================
+   CONTACT
+========================= */
 
 .contact {
     background: white;
@@ -617,7 +658,9 @@ nav {
     overflow-wrap: anywhere;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
     background: var(--dark);
@@ -634,7 +677,9 @@ footer strong {
     font-size: 16px;
 }
 
-/* BACK TO TOP */
+/* =========================
+   BACK TO TOP
+========================= */
 
 .top {
     position: fixed;
@@ -649,21 +694,27 @@ footer strong {
     font-size: 20px;
     cursor: pointer;
     z-index: 50;
+    box-shadow: 0 0 15px #FF9FC560;
+    transition: .3s;
 }
 
-/* MOBILE */
+.top:hover {
+    transform: translateY(-5px);
+    background: var(--deep);
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
 
 @media(max-width: 700px) {
-
     nav {
         padding: 15px 5%;
         flex-direction: column;
         gap: 14px;
     }
 
-    .logo {
-        font-size: 16px;
-    }
+    .logo { font-size: 16px; }
 
     .nav-links {
         gap: 15px;
@@ -671,9 +722,7 @@ footer strong {
         justify-content: center;
     }
 
-    .nav-links a {
-        font-size: 10px;
-    }
+    .nav-links a { font-size: 10px; }
 
     .hero {
         grid-template-columns: 1fr;
@@ -682,9 +731,7 @@ footer strong {
         gap: 45px;
     }
 
-    .hero-text {
-        margin: auto;
-    }
+    .hero-text { margin: auto; }
 
     .hero-description {
         margin-left: auto;
@@ -692,9 +739,7 @@ footer strong {
         font-size: 13px;
     }
 
-    .hero-buttons {
-        justify-content: center;
-    }
+    .hero-buttons { justify-content: center; }
 
     .hero-image::before {
         width: 245px;
@@ -706,17 +751,11 @@ footer strong {
         height: 275px;
     }
 
-    .section {
-        padding: 55px 6%;
-    }
+    .section { padding: 55px 6%; }
 
-    .section-title h2 {
-        font-size: 25px;
-    }
+    .section-title h2 { font-size: 25px; }
 
-    .about-content {
-        padding: 22px;
-    }
+    .about-content { padding: 22px; }
 
     .journey-grid {
         grid-template-columns: 1fr;
@@ -729,22 +768,40 @@ footer strong {
     .contact-box {
         padding: 23px 18px;
     }
+
+    .intro-flower { font-size: 65px; }
 }
 
-/* ACCESSIBILITY */
+/* =========================
+   ACCESSIBILITY
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+    html { scroll-behavior: auto; }
+
+    .sakura-petal,
+    .sparkle-dot {
+        display: none;
     }
 
-    .sakura-petal {
-        display: none;
+    .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+
+    .sakura-intro {
+        animation: none;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .hero-text,
+    .hero-image,
+    .hero h1,
+    .profile-photo {
+        animation: none;
     }
 }
 </style>
@@ -752,11 +809,19 @@ footer strong {
 
 <body>
 
-<!-- SAKURA ANIMATION LAYER -->
+<!-- INTRO SCREEN -->
+<div class="sakura-intro" aria-hidden="true">
+    <div class="intro-ring"></div>
+    <div class="intro-flower">🌸</div>
+    <div class="intro-title">JAKIYA SULTANA</div>
+    <div class="intro-subtitle">A MAGICAL JOURNEY BEGINS</div>
+</div>
+
+<!-- ANIMATION LAYERS -->
 <div class="sakura-layer" id="sakuraLayer" aria-hidden="true"></div>
+<div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
 
 <!-- NAVIGATION -->
-
 <nav>
     <a href="index.html" class="logo">FOUR FRIENDS</a>
 
@@ -769,11 +834,9 @@ footer strong {
 </nav>
 
 <!-- HERO SECTION -->
-
 <section class="hero">
 
     <div class="hero-text">
-
         <div class="hero-label">WELCOME TO MY PORTFOLIO</div>
 
         <h1>
@@ -789,41 +852,29 @@ footer strong {
         </p>
 
         <div class="hero-buttons">
-
-            <a href="#about" class="btn">
-                ABOUT ME
-            </a>
-
-            <a href="#contact" class="btn btn-outline">
-                CONTACT ME
-            </a>
-
+            <a href="#about" class="btn">ABOUT ME</a>
+            <a href="#contact" class="btn btn-outline">CONTACT ME</a>
         </div>
-
     </div>
 
     <div class="hero-image">
-
         <img src="jakiya.jpg"
              alt="Jakiya Sultana"
              class="profile-photo">
-
     </div>
 
 </section>
 
 <!-- ABOUT -->
-
 <section class="section about" id="about">
 
-    <div class="section-title">
+    <div class="section-title reveal">
         <span>DISCOVER MY STORY</span>
         <h2>About Me</h2>
         <div></div>
     </div>
 
-    <div class="about-content">
-
+    <div class="about-content reveal">
         <p>
             Welcome to my personal portfolio.
             I am Jakiya Sultana, a university student
@@ -834,42 +885,31 @@ footer strong {
             I believe in dreaming big and working
             towards a meaningful future.
         </p>
-
     </div>
 
 </section>
 
 <!-- EDUCATION -->
-
 <section class="section education">
 
-    <div class="section-title">
+    <div class="section-title reveal">
         <span>MY ACADEMIC JOURNEY</span>
         <h2>Education</h2>
         <div></div>
     </div>
 
-    <div class="education-card">
-
+    <div class="education-card reveal">
         <h3>University – First Semester</h3>
-
-        <p>
-            Narayanganj Tolaram College
-        </p>
-
-        <p>
-            Educational Level: University
-        </p>
-
+        <p>Narayanganj Tolaram College</p>
+        <p>Educational Level: University</p>
     </div>
 
 </section>
 
 <!-- JOURNEY -->
-
 <section class="section" id="journey">
 
-    <div class="section-title">
+    <div class="section-title reveal">
         <span>MY INTERESTS & HOBBIES</span>
         <h2>My Journey</h2>
         <div></div>
@@ -877,7 +917,7 @@ footer strong {
 
     <div class="journey-grid">
 
-        <div class="journey-card">
+        <div class="journey-card reveal">
             <h3>Sleeping</h3>
             <p>
                 Enjoying peaceful rest and taking time
@@ -885,7 +925,7 @@ footer strong {
             </p>
         </div>
 
-        <div class="journey-card">
+        <div class="journey-card reveal">
             <h3>Travelling</h3>
             <p>
                 Exploring new places, discovering
@@ -894,7 +934,7 @@ footer strong {
             </p>
         </div>
 
-        <div class="journey-card">
+        <div class="journey-card reveal">
             <h3>Writing</h3>
             <p>
                 Expressing my thoughts, imagination
@@ -902,7 +942,7 @@ footer strong {
             </p>
         </div>
 
-        <div class="journey-card">
+        <div class="journey-card reveal">
             <h3>Gaming</h3>
             <p>
                 Enjoying different games and
@@ -910,7 +950,7 @@ footer strong {
             </p>
         </div>
 
-        <div class="journey-card">
+        <div class="journey-card reveal">
             <h3>K-Dramas & C-Dramas</h3>
             <p>
                 Watching Korean and Chinese dramas
@@ -923,131 +963,18 @@ footer strong {
 </section>
 
 <!-- CURRENT ACTIVITIES -->
-
 <section class="section activities">
 
-    <div class="section-title">
+    <div class="section-title reveal">
         <span>MY PRESENT LIFE</span>
         <h2>Current Activities</h2>
         <div></div>
     </div>
 
-    <div class="activity-box">
-
+    <div class="activity-box reveal">
         <p>
             I am currently pursuing my university studies,
             enjoying student life, spending quality time
             with friends and exploring my personal interests.
             I also enjoy writing, gaming and watching dramas
-            in my free time.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- FUTURE GOAL -->
-
-<section class="section">
-
-    <div class="section-title">
-        <span>MY DREAM & AMBITION</span>
-        <h2>My Future Goals</h2>
-        <div></div>
-    </div>
-
-    <div class="goal-box">
-
-        <h3>My Dreams: World Tour & Lawyer</h3>
-
-        <p>
-            My dream is to travel around the world,
-            explore different countries, experience
-            new cultures and create unforgettable memories.
-            I also aspire to become a successful lawyer,
-            stand for justice and make a positive
-            difference in society.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="section contact" id="contact">
-
-    <div class="section-title">
-        <span>LET'S CONNECT</span>
-        <h2>Contact Information</h2>
-        <div></div>
-    </div>
-
-    <div class="contact-box">
-
-        <p>
-            Instagram:
-            <a href="https://www.instagram.com/jakiyaa__sultanaa/"
-               target="_blank"
-               rel="noopener noreferrer">
-                @jakiyaa__sultanaa
-            </a>
-        </p>
-
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-
-    <strong>FOUR FRIENDS – OUR STORIES</strong>
-
-    <br>
-
-    Jakiya Sultana | Personal Portfolio
-
-    <br>
-
-    Made With Friendship & Love
-
-    <br>
-
-    © 2026 All Rights Reserved
-
-</footer>
-
-<button class="top"
-        onclick="window.scrollTo({top:0, behavior:'smooth'})"
-        aria-label="Back to top">
-    ↑
-</button>
-
-<!-- SAKURA PETAL GENERATOR -->
-
-<script>
-const sakuraLayer = document.getElementById("sakuraLayer");
-
-if (
-    sakuraLayer &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-    for (let i = 0; i < 18; i++) {
-        const petal = document.createElement("span");
-
-        petal.className = "sakura-petal";
-        petal.style.left = Math.random() * 100 + "%";
-        petal.style.animationDuration = (7 + Math.random() * 9) + "s";
-        petal.style.animationDelay = (Math.random() * 10) + "s";
-        petal.style.width = (9 + Math.random() * 9) + "px";
-        petal.style.height = (12 + Math.random() * 10) + "px";
-
-        sakuraLayer.appendChild(petal);
-    }
-}
-</script>
-
-</body>
-</html>
-```
+            in my free t
